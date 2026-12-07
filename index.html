@@ -39,7 +39,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .feat li::before{content:"";position:absolute;left:4px;top:7px;width:12px;height:12px;border-radius:3px;background:var(--red)}
 .cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--zap);color:#062010;font-weight:800;font-size:17px;cursor:pointer;text-decoration:none}
 .media{display:grid;gap:10px}
-.stage{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/5}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/5;width:100%;max-width:340px;margin:0 auto}
+.thumbs{justify-content:center}
 .stage video,.stage img{width:100%;height:100%;object-fit:cover;display:block}
 .stage .lb{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
 .thumbs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
@@ -48,7 +49,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .thumbs button.on{border-color:var(--yel)}
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .thumbs .pl::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:20px;background:rgba(0,0,0,.35)}
-@media(max-width:760px){.stage{aspect-ratio:1}.hero .in{grid-template-columns:1fr;gap:16px}.hero .txt{display:contents}.hero .head{order:1}.media{order:2}.hero .rest{order:3}}
+@media(max-width:760px){.stage{max-width:230px}.thumbs{justify-content:flex-start}.hero .in{grid-template-columns:1fr;gap:16px}.hero .txt{display:contents}.hero .head{order:1}.media{order:2}.hero .rest{order:3}}
 
 /* campanhas tipo stories */
 .camp{max-width:1100px;margin:22px auto 0;padding:0 max(4vw,14px)}
@@ -68,8 +69,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .sl h3{font:800 clamp(24px,4.6vw,40px)/1.05 Poppins,sans-serif;margin:2px 0 4px;text-transform:uppercase}
 .sl .val{display:block;font:800 clamp(28px,5vw,46px)/1 Poppins,sans-serif;color:var(--yel);margin:0 0 6px}
 .sl p{margin:0;color:#ddd5d4;font-size:16px}
-.tap{position:absolute;top:0;bottom:0;width:30%;z-index:1;background:none;border:0;cursor:pointer}
+.tap{position:absolute;top:0;bottom:0;width:18%;z-index:1;background:none;border:0;cursor:pointer}
 .tap.l{left:0}.tap.r{right:0}
+.join{position:relative;z-index:3;display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 18px;border-radius:999px;background:var(--zap);color:#062010;font-weight:700;text-decoration:none}
 @media(max-width:520px){.sl{flex-direction:column;align-items:flex-start;gap:10px}.ic{width:52px;height:52px}.story{min-height:300px}}
 
 /* vídeo modelos */
@@ -187,7 +189,7 @@ const C=[['01','fuel','Gasolina por minha conta','R$10','Veio buscar a bag, ganh
 ['03','gift','Compre 2, ganhe brinde','Brinde','Levando 2 produtos, você ganha um brinde.'],
 ['04','ref','Isopor novo a cada 3 meses','Grátis','Bag com o adesivo RM Bags colado troca o isopor de graça.']];
 const st=$('#story');
-st.insertAdjacentHTML('beforeend',C.map(([n,ic,h,v,t])=>`<div class="sl" role="group" aria-label="Campanha ${n}"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg></div><div><small>CAMPANHA ${n}</small><h3>${esc(h)}</h3><b class="val">${esc(v)}</b><p>${esc(t)}</p></div></div>`).join(''));
+st.insertAdjacentHTML('beforeend',C.map(([n,ic,h,v,t])=>`<div class="sl" role="group" aria-label="Campanha ${n}"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg></div><div><small>CAMPANHA ${n}</small><h3>${esc(h)}</h3><b class="val">${esc(v)}</b><p>${esc(t)}</p><a class="join" href="${esc(wa('Olá! Quero participar da campanha "'+h+'" ('+v+').'))}" target="_blank" rel="noopener">Quero participar</a></div></div>`).join(''));
 $('#bars').innerHTML=C.map(()=>'<span><i></i></span>').join('');
 const sls=st.querySelectorAll('.sl'),bars=$('#bars').children,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let k=0,tm;
