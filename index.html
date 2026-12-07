@@ -1,93 +1,204 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Bags, baús, capas de chuva e acessórios para motoboy em Uberlândia. Atendimento em residência no Jardim Patrícia, com hora marcada. Peça pelo WhatsApp.">
-<title>RM Bags Uberlândia · Bags e acessórios para motoboy</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Lançamento: Bag 99 Food por R$160. Bags, capas, suportes e acessórios para motoboy em Uberlândia. Atendimento em residência no Jardim Patrícia, com hora marcada. Peça pelo WhatsApp.">
+<meta property="og:title" content="RM Bags Uberlândia · Lançamento Bag 99 Food R$160">
+<meta property="og:description" content="Bags e acessórios para motoboy. Escolha o produto e peça pelo WhatsApp.">
+<meta property="og:image" content="img/99/f1.jpg">
+<title>RM Bags Uberlândia · Lançamento Bag 99 Food</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: balcão de loja de moto-entrega: direto, rápido, de quem conhece o motoboy.
-   IDEA: a etiqueta 10x10 da loja (faixa preta com logo, código, foto e nome) vira o cartão do catálogo.
-   PICTURE: o próprio catálogo — os cartões aparecem já na primeira tela, abaixo de um cabeçalho curto.
-   COLOUR and TYPE: preto da faixa, vermelho RM, branco; Poppins como nas etiquetas.
-   LAYOUT: cabeçalho escuro, filtros por categoria, grade de cartões; uma coluna dupla no celular. */
-:root{color-scheme:light dark;--bg:light-dark(#f3f1ef,#0d0c0c);--card:light-dark(#fff,#1a1818);--ink:light-dark(#141212,#f2eeee);--mut:light-dark(#6d6766,#a59e9d);--line:light-dark(#e3dfdc,#2c2828);--red:#d3161b;--blk:#151313}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+   IDEA: abrir com o lançamento como vitrine de loja; campanhas passando como stories; catálogo com etiqueta da loja.
+   COLOUR and TYPE: preto, vermelho RM, amarelo de destaque; Poppins.
+   LAYOUT: lançamento → campanhas → vídeo dos modelos → catálogo; pedido em folha que sobe na tela. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ef,#0d0c0c);--card:light-dark(#fff,#1a1818);--ink:light-dark(#141212,#f2eeee);--mut:light-dark(#6d6766,#a59e9d);--line:light-dark(#e3dfdc,#2c2828);--red:#d3161b;--yel:#f5b301;--blk:#121010;--zap:#25d366}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
-button,input{font:inherit;color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-<style>
-.hd{background:var(--blk);color:#fff;border-bottom:5px solid var(--red);padding:18px max(4vw,14px)}
-.hd .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.hd img{width:72px;height:72px;border-radius:50%;flex:none}
-.hd h1{font:800 clamp(26px,5vw,40px)/1.05 Poppins,sans-serif;margin:0}
-.hd p{margin:2px 0 0;color:#d9d2d1;font-size:15px}
-.hd .zap{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:#25d366;color:#08240f;font-weight:700;text-decoration:none}
-</style>
-<header class="hd"><div class="in"><img src="img/logo.jpg" alt="Logo RM Bags">
-<div><h1>RM Bags Uberlândia</h1><p>Tudo pro motoboy e pra entrega. Escolha e peça pelo WhatsApp.</p><p>Atendimento em residência no Jardim Patrícia, Uberlândia, com hora marcada · Atendimento das 9h às 20h</p></div>
-<a class="zap" id="zapTop" href="#">Falar no WhatsApp</a></div></header>
 
-<style>
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(4vw,14px)}
-.bar .in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;font-weight:500}
+/* topo */
+.top{background:var(--blk);color:#fff;padding:10px max(4vw,14px);display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;border-bottom:3px solid var(--red)}
+.top img{width:44px;height:44px;border-radius:50%}
+.top b{font-weight:800;font-size:17px;line-height:1.1}.top small{display:block;color:#bdb5b4;font-size:12px}
+.top a{margin-left:auto;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--zap);color:#062010;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+
+/* lançamento */
+.hero{background:radial-gradient(120% 80% at 80% 0%,#3a0d0e 0%,var(--blk) 60%);color:#fff;padding:22px max(4vw,14px) 28px}
+.hero .in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--yel);color:#151313;font-weight:800;font-size:13px;letter-spacing:.08em;padding:5px 12px;border-radius:999px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.hero h1{font:800 clamp(34px,7vw,60px)/1 Poppins,sans-serif;margin:12px 0 6px}
+.price{display:flex;align-items:baseline;gap:10px;margin:4px 0 14px}
+.price b{font:800 clamp(36px,7vw,54px)/1 Poppins,sans-serif;color:var(--yel)}
+.price span{color:#cfc7c6;font-size:15px}
+.feat{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px}
+.feat li{padding-left:26px;position:relative;color:#e6dfde;font-size:15px}
+.feat li::before{content:"";position:absolute;left:4px;top:7px;width:12px;height:12px;border-radius:3px;background:var(--red)}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--zap);color:#062010;font-weight:800;font-size:17px;cursor:pointer;text-decoration:none}
+.media{display:grid;gap:10px}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/5}
+.stage video,.stage img{width:100%;height:100%;object-fit:cover;display:block}
+.stage .lb{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs button{flex:0 0 62px;height:62px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;background:#000;cursor:pointer;position:relative}
+.thumbs button.on{border-color:var(--yel)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs .pl::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:20px;background:rgba(0,0,0,.35)}
+@media(max-width:760px){.stage{aspect-ratio:1}.hero .in{grid-template-columns:1fr;gap:16px}.hero .txt{display:contents}.hero .head{order:1}.media{order:2}.hero .rest{order:3}}
+
+/* campanhas tipo stories */
+.camp{max-width:1100px;margin:22px auto 0;padding:0 max(4vw,14px)}
+.sec{font:800 clamp(22px,4vw,30px)/1.1 Poppins,sans-serif;margin:0 0 10px}
+.story{position:relative;background:var(--blk);color:#fff;border-radius:18px;overflow:hidden;min-height:230px;border-bottom:5px solid var(--red)}
+.bars{position:absolute;left:14px;right:14px;top:12px;display:flex;gap:5px;z-index:2}
+.bars span{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden}
+.bars span i{display:block;height:100%;width:0;background:#fff}
+.bars span.done i{width:100%}
+.bars span.run i{animation:fill var(--d,4.5s) linear forwards}
+@keyframes fill{to{width:100%}}
+.sl{position:absolute;inset:0;padding:34px clamp(18px,4vw,44px) 20px;display:flex;align-items:center;gap:18px;opacity:0;transform:translateX(24px);transition:opacity .45s,transform .45s}
+.sl.on{opacity:1;transform:none;position:relative}
+.ic{flex:none;width:64px;height:64px;border-radius:16px;background:var(--red);display:grid;place-items:center}
+.ic svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sl small{color:#a59e9d;font-weight:700;letter-spacing:.08em;font-size:12px}
+.sl h3{font:800 clamp(24px,4.6vw,40px)/1.05 Poppins,sans-serif;margin:2px 0 4px;text-transform:uppercase}
+.sl .val{display:block;font:800 clamp(28px,5vw,46px)/1 Poppins,sans-serif;color:var(--yel);margin:0 0 6px}
+.sl p{margin:0;color:#ddd5d4;font-size:16px}
+.tap{position:absolute;top:0;bottom:0;width:30%;z-index:1;background:none;border:0;cursor:pointer}
+.tap.l{left:0}.tap.r{right:0}
+@media(max-width:520px){.sl{flex-direction:column;align-items:flex-start;gap:10px}.ic{width:52px;height:52px}.story{min-height:300px}}
+
+/* vídeo modelos */
+.vid{max-width:1100px;margin:26px auto 0;padding:0 max(4vw,14px);display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:center}
+.vid video{width:100%;aspect-ratio:9/16;border-radius:16px;background:#000;display:block}
+.vid p{margin:0;color:var(--mut)}
+@media(max-width:600px){.vid{grid-template-columns:1fr}.vid video{max-width:340px;margin:0 auto}}
+
+/* catálogo */
+.bar{position:sticky;top:67px;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,14px);margin-top:26px}
+.bar .in{max-width:1100px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.bar .in::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;font-weight:500}
 .chip.on{background:var(--red);border-color:var(--red);color:#fff}
-.chip:focus-visible,.btn:focus-visible,#q:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-#q{flex:1 1 200px;min-height:44px;font-size:16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:0 16px}
-</style>
-<nav class="bar" aria-label="Categorias"><div class="in" id="chips"></div></nav>
-
-<style>
-main{max-width:1180px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+main{max-width:1100px;margin:0 auto;padding:16px max(4vw,14px) 60px}
+#q{width:100%;min-height:46px;font-size:16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:0 18px;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .tag{background:var(--blk);color:#fff;border-bottom:3px solid var(--red);padding:7px 12px;display:flex;justify-content:space-between;font-size:13px}
-.tag b{font-weight:700}
-.ph{aspect-ratio:1;background:#fff;display:grid;place-items:center}
-.ph{position:relative}.promo{position:absolute;top:8px;left:8px;background:#f5b301;color:#151313;font-weight:800;font-size:12px;padding:3px 9px;border-radius:6px}
-.ph img{width:100%;height:100%;object-fit:contain}
-.bd{padding:12px;display:flex;flex-direction:column;gap:10px;flex:1}
-.bd h2{font:700 17px/1.25 Poppins,sans-serif;margin:0;flex:1}
-.btn{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;font-size:15px}
+.ph{aspect-ratio:1;background:#fff;position:relative}
+.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.pr{position:absolute;top:8px;left:8px;background:var(--yel);color:#151313;font-weight:800;font-size:11px;padding:3px 8px;border-radius:6px}
+.pr.new{background:var(--red);color:#fff}
+.bd{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.bd h2{font:700 16px/1.25 Poppins,sans-serif;margin:0;flex:1}
+.bd .vl{font-weight:800;color:var(--red);font-size:18px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:46px;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:700;font-size:15px;cursor:pointer;width:100%}
 .empty{color:var(--mut);text-align:center;padding:40px 0}
-.ft{color:var(--mut);font-size:14px;text-align:center;padding:10px 0 0}
-@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bd h2{font-size:15px}.tag{font-size:12px}.btn{font-size:14px}}
-</style>
-<style>
-.vid{max-width:1180px;margin:18px auto 0;padding:0 max(4vw,14px);display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:center}
-.vid video{width:100%;aspect-ratio:9/16;border-radius:14px;background:#000;display:block}
-.vid h2{font:800 clamp(22px,4vw,32px)/1.1 Poppins,sans-serif;margin:0 0 6px}
-.vid p{margin:0;color:var(--mut)}
-@media(max-width:600px){.vid{grid-template-columns:1fr}.vid video{max-width:340px;margin:0 auto}}
-</style>
-<style>
-.camp{max-width:1180px;margin:18px auto 0;padding:0 max(4vw,14px)}
-.ct{font:800 clamp(22px,4vw,32px)/1.1 Poppins,sans-serif;margin:0 0 10px}.ct::first-line{}
-.camp .tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px}
-.camp .tr::-webkit-scrollbar{display:none}
-.sl{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:12px;background:var(--blk);color:#fff;border-bottom:5px solid var(--red);padding:22px clamp(16px,4vw,40px);min-height:230px}
-.sl small{display:inline-block;background:var(--red);font-weight:700;font-size:12px;letter-spacing:.06em;padding:3px 10px;border-radius:6px}
-.sl h2{font:800 clamp(24px,4.6vw,44px)/1.05 Poppins,sans-serif;margin:10px 0 6px}
-.sl .val{display:block;font:800 clamp(26px,5vw,46px)/1 Poppins,sans-serif;color:#f5b301;margin:0 0 8px}
-.sl p{margin:0 0 14px;color:#d9d2d1;font-size:15px}
-.sl a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#25d366;color:#08240f;font-weight:700;text-decoration:none}
-.sl img{width:100%;max-height:220px;object-fit:contain;background:#fff;border-radius:12px}
-.dots{display:flex;justify-content:center;gap:8px;padding:10px 0 0}
-.dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
-.dots button.on{background:var(--red);width:26px;border-radius:6px}
-@media(max-width:520px){.sl{grid-template-columns:minmax(0,1fr) 120px;min-height:200px}.sl p{font-size:13px}}
-</style>
-<section class="camp" aria-label="Campanhas"><h2 class="ct">Campanhas RM Bags</h2><div class="tr" id="tr"></div><div class="dots" id="dots"></div></section>
-<section class="vid" aria-label="Vídeo dos modelos"><video src="video/modelos.mp4" poster="video/poster.jpg" autoplay muted loop playsinline controls preload="auto"></video>
-<div><h2>Conheça os modelos de bag</h2><p>Veja cada bag de perto, com os bolsos e o tamanho. Gostou de algum? Toca em "Pedir no WhatsApp" no produto aqui embaixo.</p></div></section>
-<main><div class="grid" id="grid"></div><p class="ft" id="ft"></p></main>
+.ft{color:var(--mut);font-size:14px;text-align:center;padding:16px 0 0}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bd h2{font-size:14px}.tag{font-size:11px}.btn{font-size:14px}}
+
+/* folha de pedido */
+dialog{border:0;padding:0;margin:auto auto 0;width:min(560px,100%);max-height:92vh;border-radius:20px 20px 0 0;background:var(--card);color:var(--ink)}
+@media(min-width:620px){dialog{margin:auto;border-radius:20px}}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.sh{padding:18px 18px 20px;display:grid;gap:14px}
+.sh header{display:flex;gap:12px;align-items:center}
+.sh header img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:#fff;border:1px solid var(--line)}
+.sh header b{display:block;font-size:17px;line-height:1.2}.sh header small{color:var(--mut)}
+.x{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font-size:20px;flex:none}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+legend{font-weight:700;margin-bottom:6px;font-size:15px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0}
+.opt span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);font-weight:600;font-size:15px;cursor:pointer}
+.opt input:checked+span{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent)}
+.opt input:focus-visible+span{outline:3px solid var(--yel);outline-offset:2px}
+.f{display:grid;gap:4px}.f label{font-size:14px;font-weight:600}
+.f input,.f textarea{min-height:46px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:10px 12px;font-size:16px}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.note{font-size:14px;color:var(--mut);background:var(--bg);border-radius:10px;padding:10px 12px;margin:0}
+.err{color:var(--red);font-size:14px;font-weight:600;margin:0}
+[hidden]{display:none!important}
+</style></head><body>
+
+<header class="top"><img src="img/logo.jpg" alt="Logo RM Bags"><div><b>RM Bags Uberlândia</b><small>Bags e acessórios para motoboy</small></div><a id="zapTop" href="#" target="_blank" rel="noopener">WhatsApp</a></header>
+
+<section class="hero" aria-label="Lançamento Bag 99 Food"><div class="in">
+ <div class="txt"><div class="head"><span class="badge"><i></i>LANÇAMENTO</span><h1>Bag 99 Food</h1>
+  <div class="price"><b>R$160</b><span>chegou na RM Bags</span></div></div>
+  <div class="rest"><ul class="feat"><li>Mochila no amarelo da 99 Food, pronta pra rodar</li><li>Forro metalizado por dentro</li><li>Alças de mochila com fecho no peito</li><li>Faixa refletiva e bolsos laterais</li><li>Modelo sem isopor</li></ul>
+  <button class="cta" data-p="RM-28">Quero a Bag 99 Food</button></div></div>
+ <div class="media"><div class="stage" id="stage"></div><div class="thumbs" id="thumbs" aria-label="Fotos e vídeo"></div></div>
+</div></section>
+
+<section class="camp" aria-label="Campanhas"><h2 class="sec">Campanhas RM Bags</h2>
+ <div class="story" id="story"><div class="bars" id="bars"></div><button class="tap l" aria-label="Campanha anterior"></button><button class="tap r" aria-label="Próxima campanha"></button></div></section>
+
+<section class="vid" aria-label="Vídeo dos modelos"><video src="video/modelos.mp4" poster="video/poster.jpg" muted loop playsinline controls preload="metadata"></video>
+<div><h2 class="sec">Conheça os outros modelos</h2><p>Veja cada bag de perto, com os bolsos e o tamanho. Gostou? Toque em "Quero este" no produto aqui embaixo.</p></div></section>
+
+<nav class="bar" aria-label="Categorias"><div class="in" id="chips"></div></nav>
+<main><input id="q" type="search" placeholder="Buscar produto ou código" aria-label="Buscar produto"><div class="grid" id="grid"></div><p class="ft" id="ft"></p></main>
+
+<dialog id="dlg" aria-labelledby="dT"><form class="sh" id="fm" method="dialog" novalidate>
+ <header><img id="dI" alt=""><div><b id="dT"></b><small id="dS"></small></div><button type="button" class="x" id="dX" aria-label="Fechar">×</button></header>
+ <fieldset id="fIso"><legend>Qual isopor?</legend><div class="opts">
+  <label class="opt"><input type="radio" name="iso" value="laminado"><span>Isopor laminado</span></label>
+  <label class="opt"><input type="radio" name="iso" value="normal"><span>Isopor normal</span></label></div></fieldset>
+ <fieldset><legend>Entrega ou retirada?</legend><div class="opts">
+  <label class="opt"><input type="radio" name="rec" value="entrega"><span>Entrega</span></label>
+  <label class="opt"><input type="radio" name="rec" value="retirada"><span>Retirada</span></label></div></fieldset>
+ <div id="bEnt" hidden>
+  <p class="note">A entrega é feita pelo 99 e o frete é cobrado à parte. Com o endereço a gente já faz a cotação.</p>
+  <div class="row" style="margin-top:10px"><div class="f"><label for="eR">Rua</label><input id="eR" autocomplete="address-line1"></div><div class="f"><label for="eN">Número</label><input id="eN" inputmode="numeric"></div></div>
+  <div class="row" style="margin-top:8px"><div class="f"><label for="eB">Bairro</label><input id="eB"></div><div class="f"><label for="eC">Compl.</label><input id="eC" placeholder="opcional"></div></div>
+ </div>
+ <div id="bRet" hidden><p class="note">Atendimento em residência no Jardim Patrícia, Uberlândia, com hora marcada, das 9h às 20h. A gente combina o horário no WhatsApp.</p>
+  <div class="f" style="margin-top:10px"><label for="rH">Melhor horário pra você</label><input id="rH" placeholder="opcional, ex.: hoje 18h"></div></div>
+ <p class="err" id="dE" role="alert" hidden></p>
+ <button type="submit" class="cta">Enviar pedido no WhatsApp</button>
+</form></dialog>
 
 <script>
 {
-const WPP='5534991097792';// número da loja com DDI e DDD, ex.: 5534999999999
+const WPP='5534991097792';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const wa=t=>'https://wa.me/'+WPP+'?text='+encodeURIComponent(t);
+$('#zapTop').href=wa('Olá! Vim pelo site da RM Bags.');
+
+/* lançamento: vídeo + fotos */
+const M=[['v','video/bag99.mp4','video/bag99.jpg'],...[1,2,3,4,5,6,7,8].map(i=>['i','img/99/f'+i+'.jpg'])];
+const stage=$('#stage'),th=$('#thumbs');
+th.innerHTML=M.map((m,i)=>`<button class="${m[0]==='v'?'pl ':''}${i?'':'on'}" aria-label="${m[0]==='v'?'Vídeo':'Foto '+i}"><img src="${m[0]==='v'?m[2]:m[1]}" alt="" loading="lazy"></button>`).join('');
+const show=i=>{const m=M[i];stage.innerHTML=m[0]==='v'?`<video src="${m[1]}" poster="${m[2]}" autoplay muted loop playsinline controls></video><span class="lb">Vídeo</span>`:`<img src="${m[1]}" alt="Bag 99 Food, foto ${i}">`;th.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i))};
+th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...th.children].indexOf(b))});
+show(0);
+
+/* campanhas: passam sozinhas como stories */
+const IC={fuel:'<path d="M3 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18M3 22h12M7 7h4M15 12h2a2 2 0 0 1 2 2v3a2 2 0 0 0 4 0V9l-3-3"/>',user:'<circle cx="9" cy="7" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M19 8v6M16 11h6"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',ref:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/>'};
+const C=[['01','fuel','Gasolina por minha conta','R$10','Veio buscar a bag, ganha R$10 pra gasolina.'],
+['02','user','Indicou, ganhou','R$10 no Pix','Para cada amigo que comprar com o seu cartãozinho.'],
+['03','gift','Compre 2, ganhe brinde','Brinde','Levando 2 produtos, você ganha um brinde.'],
+['04','ref','Isopor novo a cada 3 meses','Grátis','Bag com o adesivo RM Bags colado troca o isopor de graça.']];
+const st=$('#story');
+st.insertAdjacentHTML('beforeend',C.map(([n,ic,h,v,t])=>`<div class="sl" role="group" aria-label="Campanha ${n}"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg></div><div><small>CAMPANHA ${n}</small><h3>${esc(h)}</h3><b class="val">${esc(v)}</b><p>${esc(t)}</p></div></div>`).join(''));
+$('#bars').innerHTML=C.map(()=>'<span><i></i></span>').join('');
+const sls=st.querySelectorAll('.sl'),bars=$('#bars').children,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let k=0,tm;
+const go=i=>{k=(i+C.length)%C.length;sls.forEach((s,j)=>s.classList.toggle('on',j===k));[...bars].forEach((b,j)=>{b.className=j<k?'done':'';});const b=bars[k];void b.offsetWidth;b.className=reduce?'done':'run';clearTimeout(tm);if(!reduce)tm=setTimeout(()=>go(k+1),4500)};
+st.querySelector('.tap.l').onclick=()=>go(k-1);st.querySelector('.tap.r').onclick=()=>go(k+1);
+go(0);
+
+/* catálogo */
 const CATS=['Todos','Bags','Capas','Suportes','Isopor','Acessórios'];
 const P=[
+['RM-28','Bag 99 Food','Bags',160,'img/99/f1.jpg'],
 ['RM-01','Bag Promo','Bags'],['RM-02','Bag Bolsão Preta','Bags'],['RM-03','Bag Guerreiros de Rua','Bags'],['RM-04','Bag Bolsão iFood Preta','Bags'],
 ['RM-05','Bag de Lona Preta','Bags'],['RM-06','Bag de Lona iFood Vermelha','Bags'],['RM-07','Bag de Lona iFood Preta','Bags'],['RM-08','Suporte de Ferro Reforçado','Suportes'],
 ['RM-09','Suporte Garra com Carregador','Suportes'],['RM-10','Suporte Magnético 6 Ímãs','Suportes'],['RM-11','Capa de Chuva PVC','Capas'],['RM-12','Capa de Chuva Nylon','Capas'],
@@ -95,36 +206,48 @@ const P=[
 ['RM-17','Capa de Bag iFood Impermeável','Capas'],['RM-18','Bag Bolso Gigante','Bags'],['RM-19','Carregador USB para Moto','Acessórios'],['RM-20','Bag de Lona Vermelha','Bags'],
 ['RM-21','Suporte Magnético 6 Ímãs Biz e Scooter','Suportes'],['RM-22','Rede Elástica para Moto','Acessórios'],['RM-23','Protetor de Tênis para Moto','Acessórios'],['RM-24','Fone Bluetooth para Capacete','Acessórios'],
 ['RM-25','Capinha à Prova d\'Água para Celular','Acessórios'],['RM-26','Touca Ninja Balaclava','Acessórios'],['RM-27','Pochete','Acessórios']];
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const link=t=>WPP?'https://wa.me/'+WPP+'?text='+encodeURIComponent(t):'#';
+const SEM_ISOPOR=new Set(['RM-28']);
+const img=p=>p[4]||'img/'+p[0].replace('RM-','rm')+'.jpg';
+const brl=v=>'R$'+v.toLocaleString('pt-BR');
 let cat='Todos',q='';
-$('#zapTop').href=link('Olá! Vim pelo catálogo da RM Bags.');
-$('#chips').innerHTML=CATS.map(c=>`<button class="chip${c===cat?' on':''}" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('')+'<input id="q" type="search" placeholder="Buscar produto ou código" aria-label="Buscar">';
+$('#chips').innerHTML=CATS.map(c=>`<button class="chip${c===cat?' on':''}" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
+const nrm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function draw(){
- const n=q.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
- const list=P.filter(p=>(cat==='Todos'||p[2]===cat)&&(p[0]+' '+p[1]).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().includes(n));
- const cat0=c=>P.find(x=>x[0]===c)[2]==='Bags'?'<span class="promo">PROMOÇÃO</span>':'';
- $('#grid').innerHTML=list.length?list.map(([c,t])=>`<article class="card"><div class="tag"><b>RM Bags</b><span>${esc(c)}</span></div>
- <div class="ph">${cat0(c)}<img loading="lazy" src="img/${c.replace('RM-','rm')}.jpg" alt="${esc(t)}"></div>
- <div class="bd"><h2>${esc(t)}</h2><a class="btn" href="${esc(link('Olá! Tenho interesse no '+c+' - '+t+'. Tem disponível?'))}" target="_blank" rel="noopener">Pedir no WhatsApp</a></div></article>`).join(''):'<p class="empty">Nenhum produto encontrado.</p>';
- $('#ft').textContent=list.length+' de '+P.length+' produtos · Atendimento em residência no Jardim Patrícia, Uberlândia, com hora marcada · Atendimento das 9h às 20h · WhatsApp (34) 99109-7792';
+ const n=nrm(q),list=P.filter(p=>(cat==='Todos'||p[2]===cat)&&nrm(p[0]+' '+p[1]).includes(n));
+ $('#grid').innerHTML=list.length?list.map(p=>{const[c,t,g,v]=p;const b=c==='RM-28'?'<span class="pr new">LANÇAMENTO</span>':(g==='Bags'?'<span class="pr">PROMOÇÃO</span>':'');
+ return `<article class="card"><div class="tag"><b>RM Bags</b><span>${esc(c)}</span></div><div class="ph">${b}<img loading="lazy" src="${img(p)}" alt="${esc(t)}"></div>
+ <div class="bd"><h2>${esc(t)}</h2>${v?`<span class="vl">${brl(v)}</span>`:''}<button class="btn" data-p="${c}">Quero este</button></div></article>`}).join(''):'<p class="empty">Nenhum produto encontrado.</p>';
+ $('#ft').textContent=list.length+' de '+P.length+' produtos · Atendimento em residência no Jardim Patrícia, Uberlândia, com hora marcada · 9h às 20h · WhatsApp (34) 99109-7792';
 }
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});draw()});
-$('#chips').addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;draw()}});
+$('#q').addEventListener('input',e=>{q=e.target.value;draw()});
 draw();
 
-const C=[['01','GASOLINA POR MINHA CONTA','R$10','Veio buscar sua bag com a gente? Ganha R$10 pra gasolina. É só marcar o horário pelo WhatsApp.','RM-06','Quero buscar minha bag com vocês e ganhar os R$10 da gasolina. Qual horário posso ir?'],
-['02','INDICOU, GANHOU','R$10 no Pix','Pra cada amigo que comprar com o seu cartãozinho, você ganha R$10 no Pix.','RM-02','Quero saber da campanha Indicou, Ganhou.'],
-['03','COMPRE 2, GANHE BRINDE','Brinde','Levando 2 produtos, você ganha um brinde.','RM-10','Quero levar 2 produtos e ganhar o brinde.'],
-['04','ISOPOR NOVO A CADA 3 MESES','Grátis','Bag com o adesivo RM Bags colado troca o isopor de graça.','RM-13','Quero saber da troca de isopor grátis.'],
-['05','BAGS EM PROMOÇÃO','Promoção','Bag de lona, bolsão e iFood em promoção. Chama no WhatsApp e pergunta o preço de hoje.','RM-07','Quero ver as bags em promoção.']];
-$('#tr').innerHTML=C.map(([k,h,v,t,c,m])=>`<div class="sl"><div><small>CAMPANHA ${esc(k)}</small><h2>${esc(h)}</h2><b class="val">${esc(v)}</b><p>${esc(t)}</p><a href="${esc(link('Olá! '+m))}" target="_blank" rel="noopener">Quero participar</a></div><img src="img/${c.replace('RM-','rm')}.jpg" alt=""></div>`).join('');
-$('#dots').innerHTML=C.map((_,i)=>`<button aria-label="Campanha ${i+1}"${i?'':' class="on"'}></button>`).join('');
-let ci=0,ct;const tr=$('#tr');
-const go=i=>{ci=(i+C.length)%C.length;tr.scrollTo({left:ci*tr.clientWidth,behavior:'smooth'})};
-tr.addEventListener('scroll',()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);ci=i;document.querySelectorAll('#dots button').forEach((b,j)=>b.classList.toggle('on',j===i))},{passive:true});
-$('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;go([...b.parentNode.children].indexOf(b));clearInterval(ct);ct=setInterval(()=>go(ci+1),4500)});
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)ct=setInterval(()=>go(ci+1),4500);
+/* pedido */
+const dlg=$('#dlg'),fm=$('#fm');let cur;
+const needIso=p=>p[2]==='Bags'&&!SEM_ISOPOR.has(p[0]);
+function open(code){
+ cur=P.find(p=>p[0]===code);fm.reset();$('#dE').hidden=true;
+ $('#dI').src=img(cur);$('#dT').textContent=cur[1];$('#dS').textContent=cur[0]+(cur[3]?' · '+brl(cur[3]):'')+(SEM_ISOPOR.has(cur[0])?' · sem isopor':'');
+ $('#fIso').hidden=!needIso(cur);$('#bEnt').hidden=$('#bRet').hidden=true;
+ dlg.showModal();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)open(b.dataset.p)});
+$('#dX').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+fm.addEventListener('change',()=>{const r=fm.rec.value;$('#bEnt').hidden=r!=='entrega';$('#bRet').hidden=r!=='retirada'});
+fm.addEventListener('submit',e=>{
+ e.preventDefault();
+ const err=m=>{$('#dE').textContent=m;$('#dE').hidden=false};
+ const iso=fm.iso.value,rec=fm.rec.value,v=id=>$(id).value.trim();
+ if(needIso(cur)&&!iso)return err('Escolha o isopor: laminado ou normal.');
+ if(!rec)return err('Escolha entrega ou retirada.');
+ if(rec==='entrega'&&(!v('#eR')||!v('#eN')||!v('#eB')))return err('Preencha rua, número e bairro para a cotação da entrega.');
+ let m='Olá! Quero este produto:\n• '+cur[0]+' - '+cur[1]+(cur[3]?' ('+brl(cur[3])+')':'');
+ if(needIso(cur))m+='\n• Isopor: '+iso;
+ if(rec==='entrega'){m+='\n• Entrega pelo 99\n• Endereço: '+v('#eR')+', '+v('#eN')+(v('#eC')?' - '+v('#eC'):'')+' - '+v('#eB')+', Uberlândia\nPode cotar o frete?';}
+ else{m+='\n• Vou retirar'+(v('#rH')?'\n• Melhor horário: '+v('#rH'):'')+'\nQual horário posso ir?';}
+ window.open(wa(m),'_blank','noopener');dlg.close();
+});
 }
 </script></body></html>
