@@ -161,7 +161,7 @@ legend{font-weight:700;margin-bottom:6px;font-size:15px}
   <label class="opt"><input type="radio" name="rec" value="entrega"><span>Entrega</span></label>
   <label class="opt"><input type="radio" name="rec" value="retirada"><span>Retirada</span></label></div></fieldset>
  <div id="bEnt" hidden>
-  <p class="note">A entrega é feita pelo 99 e o frete é cobrado à parte. Com o endereço a gente já faz a cotação.</p>
+  <p class="note">Entregamos em Uberlândia. O frete é cobrado à parte e depende do bairro: mande o endereço que a gente já passa o valor.</p>
   <div class="row" style="margin-top:10px"><div class="f"><label for="eR">Rua</label><input id="eR" autocomplete="address-line1"></div><div class="f"><label for="eN">Número</label><input id="eN" inputmode="numeric"></div></div>
   <div class="row" style="margin-top:8px"><div class="f"><label for="eB">Bairro</label><input id="eB"></div><div class="f"><label for="eC">Compl.</label><input id="eC" placeholder="opcional"></div></div>
  </div>
@@ -258,7 +258,7 @@ fm.addEventListener('submit',e=>{
  if(needIso(cur))m+='\n• Com isopor '+iso;
  if(TAM[cur[0]])m+='\n• Tamanho: '+fm.querySelector('input[name=tam]:checked').value;
  if(val)m+='\n• Valor: '+brl(val);
- if(rec==='entrega'){m+='\n• Entrega pelo 99\n• Endereço: '+v('#eR')+', '+v('#eN')+(v('#eC')?' - '+v('#eC'):'')+' - '+v('#eB')+', Uberlândia\nPode cotar o frete?';}
+ if(rec==='entrega'){m+='\n• Quero receber em casa\n• Endereço: '+v('#eR')+', '+v('#eN')+(v('#eC')?' - '+v('#eC'):'')+' - '+v('#eB')+', Uberlândia\nQuanto fica o frete?';}
  else{m+='\n• Vou retirar\nMe manda a localização?';}
  dlg.close();location.href=wa(m);
 });
