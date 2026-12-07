@@ -202,9 +202,9 @@ st.querySelector('.tap.l').onclick=()=>go(k-1);st.querySelector('.tap.r').onclic
 go(0);
 
 /* catálogo */
-const CATS=['Todos','Bags','Mochilas','Capas de chuva','Capas de bag','Isopor','Suportes','Acessórios'];
+const CATS=['Todos','Bags','Capas de chuva','Capas de bag','Isopor','Suportes','Acessórios'];
 const P=[
-['RM-28','Bag 99 Food',['Bags','Mochilas'],160,'img/99/f1.jpg'],
+['RM-28','Bag 99 Food','Bags',160,'img/99/f1.jpg'],
 ['RM-01','Bag Promo','Bags',[120,140]],['RM-02','Bag Bolsão Preta','Bags',[140,160]],['RM-03','Bag Guerreiros de Rua','Bags',[195,215]],['RM-04','Bag Bolsão iFood Preta','Bags'],
 ['RM-05','Bag de Lona Preta','Bags',[160,180]],['RM-06','Bag de Lona iFood Vermelha','Bags',[170,190]],['RM-07','Bag de Lona iFood Preta','Bags',[170,190]],['RM-08','Suporte de Ferro Reforçado','Suportes',50],
 ['RM-09','Suporte Garra com Carregador','Suportes',40],['RM-10','Suporte Magnético 6 Ímãs','Suportes',50],['RM-11','Capa de Chuva PVC','Capas de chuva',130],['RM-12','Capa de Chuva Nylon','Capas de chuva',80],
@@ -222,7 +222,8 @@ let cat='Todos',q='';
 $('#chips').innerHTML=CATS.map(c=>`<button class="chip${c===cat?' on':''}" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
 const nrm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function draw(){
- const n=nrm(q),list=P.filter(p=>(cat==='Todos'||[].concat(p[2]).includes(cat))&&nrm(p[0]+' '+p[1]).includes(n));
+ const pmin=p=>p[3]==null?1e9:[].concat(p[3])[0];
+ const n=nrm(q),list=P.filter(p=>(cat==='Todos'||[].concat(p[2]).includes(cat))&&nrm(p[0]+' '+p[1]).includes(n)).sort((a,b)=>pmin(a)-pmin(b));
  $('#grid').innerHTML=list.length?list.map(p=>{const[c,t,g,v]=p;const b=BADGE[c]?`<span class="pr ${BADGE[c][0]}">${BADGE[c][1]}</span>`:'';
  return `<article class="card"><div class="tag"><b>RM Bags</b><span>${esc(c)}</span></div><div class="ph">${b}<img loading="lazy" src="${img(p)}" alt="${esc(t)}"></div>
  <div class="bd"><h2>${esc(t)}</h2>${v?`<span class="vl">${Array.isArray(v)?'<small>a partir de</small><br>'+brl(v[0]):brl(v)}</span>`:'<span class="vl ask">Consulte o preço</span>'}<button class="btn" data-p="${c}">Quero este</button></div></article>`}).join(''):'<p class="empty">Nenhum produto encontrado.</p>';
