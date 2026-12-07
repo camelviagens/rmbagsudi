@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Lançamento: Bag 99 Food por R$160. Bags, capas, suportes e acessórios para motoboy em Uberlândia. Atendimento em residência no Jardim Patrícia, com hora marcada. Peça pelo WhatsApp.">
+<meta name="description" content="Lançamento: Bag 99 Food por R$160. Bags, capas, suportes e acessórios para motoboy em Uberlândia. Atendimento em residência no Jardim Patrícia, a qualquer hora. Peça pelo WhatsApp.">
 <meta property="og:title" content="RM Bags Uberlândia · Lançamento Bag 99 Food R$160">
 <meta property="og:description" content="Bags e acessórios para motoboy. Escolha o produto e peça pelo WhatsApp.">
 <meta property="og:image" content="img/99/f1.jpg">
@@ -160,8 +160,7 @@ legend{font-weight:700;margin-bottom:6px;font-size:15px}
   <div class="row" style="margin-top:10px"><div class="f"><label for="eR">Rua</label><input id="eR" autocomplete="address-line1"></div><div class="f"><label for="eN">Número</label><input id="eN" inputmode="numeric"></div></div>
   <div class="row" style="margin-top:8px"><div class="f"><label for="eB">Bairro</label><input id="eB"></div><div class="f"><label for="eC">Compl.</label><input id="eC" placeholder="opcional"></div></div>
  </div>
- <div id="bRet" hidden><p class="note">Atendimento em residência no Jardim Patrícia, Uberlândia, com hora marcada, das 9h às 20h. A gente combina o horário no WhatsApp.</p>
-  <div class="f" style="margin-top:10px"><label for="rH">Melhor horário pra você</label><input id="rH" placeholder="opcional, ex.: hoje 18h"></div></div>
+ <div id="bRet" hidden><p class="note">Atendimento em residência no Jardim Patrícia, Uberlândia. Pode vir a qualquer hora, sem agendar. A gente manda a localização no WhatsApp.</p></div>
  <p class="err" id="dE" role="alert" hidden></p>
  <button type="submit" class="cta">Enviar pedido no WhatsApp</button>
 </form></dialog>
@@ -198,14 +197,14 @@ st.querySelector('.tap.l').onclick=()=>go(k-1);st.querySelector('.tap.r').onclic
 go(0);
 
 /* catálogo */
-const CATS=['Todos','Bags','Capas','Suportes','Isopor','Acessórios'];
+const CATS=['Todos','Bags','Mochilas','Capas de chuva','Capas de bag','Isopor','Suportes','Acessórios'];
 const P=[
-['RM-28','Bag 99 Food','Bags',160,'img/99/f1.jpg'],
+['RM-28','Bag 99 Food','Mochilas',160,'img/99/f1.jpg'],
 ['RM-01','Bag Promo','Bags'],['RM-02','Bag Bolsão Preta','Bags'],['RM-03','Bag Guerreiros de Rua','Bags'],['RM-04','Bag Bolsão iFood Preta','Bags'],
 ['RM-05','Bag de Lona Preta','Bags'],['RM-06','Bag de Lona iFood Vermelha','Bags'],['RM-07','Bag de Lona iFood Preta','Bags'],['RM-08','Suporte de Ferro Reforçado','Suportes'],
-['RM-09','Suporte Garra com Carregador','Suportes'],['RM-10','Suporte Magnético 6 Ímãs','Suportes'],['RM-11','Capa de Chuva PVC','Capas'],['RM-12','Capa de Chuva Nylon','Capas'],
-['RM-13','Isopor 45L Laminado','Isopor'],['RM-14','Isopor 45L Branco','Isopor'],['RM-15','Capa de Bag Promo','Capas'],['RM-16','Capa de Bag Bolsão','Capas'],
-['RM-17','Capa de Bag iFood Impermeável','Capas'],['RM-18','Bag Bolso Gigante','Bags'],['RM-19','Carregador USB para Moto','Acessórios'],['RM-20','Bag de Lona Vermelha','Bags'],
+['RM-09','Suporte Garra com Carregador','Suportes'],['RM-10','Suporte Magnético 6 Ímãs','Suportes'],['RM-11','Capa de Chuva PVC','Capas de chuva'],['RM-12','Capa de Chuva Nylon','Capas de chuva'],
+['RM-13','Isopor 45L Laminado','Isopor'],['RM-14','Isopor 45L Branco','Isopor'],['RM-15','Capa de Bag Promo','Capas de bag'],['RM-16','Capa de Bag Bolsão','Capas de bag'],
+['RM-17','Capa de Bag iFood Impermeável','Capas de bag'],['RM-18','Bag Bolso Gigante','Bags'],['RM-19','Carregador USB para Moto','Acessórios'],['RM-20','Bag de Lona Vermelha','Bags'],
 ['RM-21','Suporte Magnético 6 Ímãs Biz e Scooter','Suportes'],['RM-22','Rede Elástica para Moto','Acessórios'],['RM-23','Protetor de Tênis para Moto','Acessórios'],['RM-24','Fone Bluetooth para Capacete','Acessórios'],
 ['RM-25','Capinha à Prova d\'Água para Celular','Acessórios'],['RM-26','Touca Ninja Balaclava','Acessórios'],['RM-27','Pochete','Acessórios']];
 const SEM_ISOPOR=new Set(['RM-28']);
@@ -219,7 +218,7 @@ function draw(){
  $('#grid').innerHTML=list.length?list.map(p=>{const[c,t,g,v]=p;const b=c==='RM-28'?'<span class="pr new">LANÇAMENTO</span>':(g==='Bags'?'<span class="pr">PROMOÇÃO</span>':'');
  return `<article class="card"><div class="tag"><b>RM Bags</b><span>${esc(c)}</span></div><div class="ph">${b}<img loading="lazy" src="${img(p)}" alt="${esc(t)}"></div>
  <div class="bd"><h2>${esc(t)}</h2>${v?`<span class="vl">${brl(v)}</span>`:''}<button class="btn" data-p="${c}">Quero este</button></div></article>`}).join(''):'<p class="empty">Nenhum produto encontrado.</p>';
- $('#ft').textContent=list.length+' de '+P.length+' produtos · Atendimento em residência no Jardim Patrícia, Uberlândia, com hora marcada · 9h às 20h · WhatsApp (34) 99109-7792';
+ $('#ft').textContent=list.length+' de '+P.length+' produtos · Atendimento em residência no Jardim Patrícia, Uberlândia · Atendemos a qualquer hora, sem agendar · WhatsApp (34) 99109-7792';
 }
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});draw()});
 $('#q').addEventListener('input',e=>{q=e.target.value;draw()});
@@ -248,8 +247,8 @@ fm.addEventListener('submit',e=>{
  let m='Olá! Quero este produto:\n• '+cur[0]+' - '+cur[1]+(cur[3]?' ('+brl(cur[3])+')':'');
  if(needIso(cur))m+='\n• Isopor: '+iso;
  if(rec==='entrega'){m+='\n• Entrega pelo 99\n• Endereço: '+v('#eR')+', '+v('#eN')+(v('#eC')?' - '+v('#eC'):'')+' - '+v('#eB')+', Uberlândia\nPode cotar o frete?';}
- else{m+='\n• Vou retirar'+(v('#rH')?'\n• Melhor horário: '+v('#rH'):'')+'\nQual horário posso ir?';}
- window.open(wa(m),'_blank','noopener');dlg.close();
+ else{m+='\n• Vou retirar\nMe manda a localização?';}
+ dlg.close();location.href=wa(m);
 });
 }
 </script></body></html>
