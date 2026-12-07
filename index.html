@@ -95,7 +95,8 @@ main{max-width:1100px;margin:0 auto;padding:26px max(4vw,14px) 60px}
 .ph{aspect-ratio:1;background:#fff;position:relative}
 .ph img{width:100%;height:100%;object-fit:contain;display:block}
 .pr{position:absolute;top:8px;left:8px;background:var(--yel);color:#151313;font-weight:800;font-size:11px;padding:3px 8px;border-radius:6px}
-.pr.new{background:var(--red);color:#fff}
+.pr.new{background:var(--red);color:#fff}.pr.top{background:#1d8f4e;color:#fff}
+.bd .vl{line-height:1.15}.bd .vl small{font-size:12px;font-weight:600;color:var(--mut)}.bd .vl.ask{color:var(--mut);font-size:14px;font-weight:600}
 .bd{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
 .bd h2{font:700 16px/1.25 Poppins,sans-serif;margin:0;flex:1}
 .bd .vl{font-weight:800;color:var(--red);font-size:18px}
@@ -118,7 +119,8 @@ legend{font-weight:700;margin-bottom:6px;font-size:15px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .opt{position:relative}
 .opt input{position:absolute;opacity:0}
-.opt span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);font-weight:600;font-size:15px;cursor:pointer}
+.opt span em{display:block;font-style:normal;font-weight:800;color:var(--red);font-size:14px}
+.opt span{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);font-weight:600;font-size:15px;cursor:pointer}
 .opt input:checked+span{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent)}
 .opt input:focus-visible+span{outline:3px solid var(--yel);outline-offset:2px}
 .f{display:grid;gap:4px}.f label{font-size:14px;font-weight:600}
@@ -151,8 +153,8 @@ legend{font-weight:700;margin-bottom:6px;font-size:15px}
 <dialog id="dlg" aria-labelledby="dT"><form class="sh" id="fm" method="dialog" novalidate>
  <header><img id="dI" alt=""><div><b id="dT"></b><small id="dS"></small></div><button type="button" class="x" id="dX" aria-label="Fechar">×</button></header>
  <fieldset id="fIso"><legend>Qual isopor?</legend><div class="opts">
-  <label class="opt"><input type="radio" name="iso" value="laminado"><span>Isopor laminado</span></label>
-  <label class="opt"><input type="radio" name="iso" value="normal"><span>Isopor normal</span></label></div></fieldset>
+  <label class="opt"><input type="radio" name="iso" value="laminado"><span>Isopor laminado<em id="pL"></em></span></label>
+  <label class="opt"><input type="radio" name="iso" value="normal"><span>Isopor normal<em id="pN"></em></span></label></div></fieldset>
  <fieldset><legend>Entrega ou retirada?</legend><div class="opts">
   <label class="opt"><input type="radio" name="rec" value="entrega"><span>Entrega</span></label>
   <label class="opt"><input type="radio" name="rec" value="retirada"><span>Retirada</span></label></div></fieldset>
@@ -201,24 +203,26 @@ go(0);
 const CATS=['Todos','Bags','Mochilas','Capas de chuva','Capas de bag','Isopor','Suportes','Acessórios'];
 const P=[
 ['RM-28','Bag 99 Food',['Bags','Mochilas'],160,'img/99/f1.jpg'],
-['RM-01','Bag Promo','Bags'],['RM-02','Bag Bolsão Preta','Bags'],['RM-03','Bag Guerreiros de Rua','Bags'],['RM-04','Bag Bolsão iFood Preta','Bags'],
-['RM-05','Bag de Lona Preta','Bags'],['RM-06','Bag de Lona iFood Vermelha','Bags'],['RM-07','Bag de Lona iFood Preta','Bags'],['RM-08','Suporte de Ferro Reforçado','Suportes'],
-['RM-09','Suporte Garra com Carregador','Suportes'],['RM-10','Suporte Magnético 6 Ímãs','Suportes'],['RM-11','Capa de Chuva PVC','Capas de chuva'],['RM-12','Capa de Chuva Nylon','Capas de chuva'],
+['RM-01','Bag Promo','Bags',[120,140]],['RM-02','Bag Bolsão Preta','Bags',[140,160]],['RM-03','Bag Guerreiros de Rua','Bags',[195,215]],['RM-04','Bag Bolsão iFood Preta','Bags'],
+['RM-05','Bag de Lona Preta','Bags',[160,180]],['RM-06','Bag de Lona iFood Vermelha','Bags',[170,190]],['RM-07','Bag de Lona iFood Preta','Bags',[170,190]],['RM-08','Suporte de Ferro Reforçado','Suportes',50],
+['RM-09','Suporte Garra com Carregador','Suportes',40],['RM-10','Suporte Magnético 6 Ímãs','Suportes',50],['RM-11','Capa de Chuva PVC','Capas de chuva',130],['RM-12','Capa de Chuva Nylon','Capas de chuva',80],
 ['RM-13','Isopor 45L Laminado','Isopor'],['RM-14','Isopor 45L Branco','Isopor'],['RM-15','Capa de Bag Promo','Capas de bag'],['RM-16','Capa de Bag Bolsão','Capas de bag'],
-['RM-17','Capa de Bag iFood Impermeável','Capas de bag'],['RM-18','Bag Bolso Gigante','Bags'],['RM-19','Carregador USB para Moto','Acessórios'],['RM-20','Bag de Lona Vermelha','Bags'],
-['RM-21','Suporte Magnético 6 Ímãs Biz e Scooter','Suportes'],['RM-22','Rede Elástica para Moto','Acessórios'],['RM-23','Protetor de Tênis para Moto','Acessórios'],['RM-24','Fone Bluetooth para Capacete','Acessórios'],
-['RM-25','Capinha à Prova d\'Água para Celular','Acessórios'],['RM-26','Touca Ninja Balaclava','Acessórios'],['RM-27','Pochete','Acessórios']];
+['RM-17','Capa de Bag iFood Impermeável','Capas de bag'],['RM-18','Bag Bolso Gigante','Bags',[170,190]],['RM-19','Carregador USB para Moto','Acessórios',40],['RM-20','Bag de Lona Vermelha','Bags',[160,180]],
+['RM-21','Suporte Magnético 6 Ímãs Biz e Scooter','Suportes',50],['RM-22','Rede Elástica para Moto','Acessórios',25],['RM-23','Protetor de Tênis para Moto','Acessórios',10],['RM-24','Fone Bluetooth para Capacete','Acessórios',65],
+['RM-25','Capinha à Prova d\'Água para Celular','Acessórios',15],['RM-26','Touca Ninja Balaclava','Acessórios',20],['RM-27','Pochete','Acessórios',20]];
 const SEM_ISOPOR=new Set(['RM-28']);
 const img=p=>p[4]||'img/'+p[0].replace('RM-','rm')+'.jpg';
 const brl=v=>'R$'+v.toLocaleString('pt-BR');
+const BADGE={'RM-28':['new','LANÇAMENTO'],'RM-01':['','PROMOÇÃO'],'RM-02':['top','MAIS VENDIDA']};
+const pTxt=v=>Array.isArray(v)?'a partir de '+brl(v[0]):(v?brl(v):'');
 let cat='Todos',q='';
 $('#chips').innerHTML=CATS.map(c=>`<button class="chip${c===cat?' on':''}" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
 const nrm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function draw(){
  const n=nrm(q),list=P.filter(p=>(cat==='Todos'||[].concat(p[2]).includes(cat))&&nrm(p[0]+' '+p[1]).includes(n));
- $('#grid').innerHTML=list.length?list.map(p=>{const[c,t,g,v]=p;const b=c==='RM-28'?'<span class="pr new">LANÇAMENTO</span>':([].concat(g).includes('Bags')?'<span class="pr">PROMOÇÃO</span>':'');
+ $('#grid').innerHTML=list.length?list.map(p=>{const[c,t,g,v]=p;const b=BADGE[c]?`<span class="pr ${BADGE[c][0]}">${BADGE[c][1]}</span>`:'';
  return `<article class="card"><div class="tag"><b>RM Bags</b><span>${esc(c)}</span></div><div class="ph">${b}<img loading="lazy" src="${img(p)}" alt="${esc(t)}"></div>
- <div class="bd"><h2>${esc(t)}</h2>${v?`<span class="vl">${brl(v)}</span>`:''}<button class="btn" data-p="${c}">Quero este</button></div></article>`}).join(''):'<p class="empty">Nenhum produto encontrado.</p>';
+ <div class="bd"><h2>${esc(t)}</h2>${v?`<span class="vl">${Array.isArray(v)?'<small>a partir de</small><br>'+brl(v[0]):brl(v)}</span>`:'<span class="vl ask">Consulte o preço</span>'}<button class="btn" data-p="${c}">Quero este</button></div></article>`}).join(''):'<p class="empty">Nenhum produto encontrado.</p>';
  $('#ft').textContent=list.length+' de '+P.length+' produtos · Atendimento em residência no Jardim Patrícia, Uberlândia · Atendemos a qualquer hora, sem agendar · WhatsApp (34) 99109-7792';
 }
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});draw();$('#cat').scrollIntoView({behavior:'smooth'})});
@@ -230,8 +234,8 @@ const dlg=$('#dlg'),fm=$('#fm');let cur;
 const needIso=p=>[].concat(p[2]).includes('Bags')&&!SEM_ISOPOR.has(p[0]);
 function open(code){
  cur=P.find(p=>p[0]===code);fm.reset();$('#dE').hidden=true;
- $('#dI').src=img(cur);$('#dT').textContent=cur[1];$('#dS').textContent=cur[0]+(cur[3]?' · '+brl(cur[3]):'')+(SEM_ISOPOR.has(cur[0])?' · sem isopor':'');
- $('#fIso').hidden=!needIso(cur);$('#bEnt').hidden=$('#bRet').hidden=true;
+ $('#dI').src=img(cur);$('#dT').textContent=cur[1];$('#dS').textContent=cur[0]+(cur[3]?' · '+pTxt(cur[3]):'')+(SEM_ISOPOR.has(cur[0])?' · sem isopor':'');
+ $('#fIso').hidden=!needIso(cur);const kv=Array.isArray(cur[3]);$('#pN').textContent=kv?brl(cur[3][0]):'';$('#pL').textContent=kv?brl(cur[3][1]):'';$('#bEnt').hidden=$('#bRet').hidden=true;
  dlg.showModal();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)open(b.dataset.p)});
@@ -245,8 +249,10 @@ fm.addEventListener('submit',e=>{
  if(needIso(cur)&&!iso)return err('Escolha o isopor: laminado ou normal.');
  if(!rec)return err('Escolha entrega ou retirada.');
  if(rec==='entrega'&&(!v('#eR')||!v('#eN')||!v('#eB')))return err('Preencha rua, número e bairro para a cotação da entrega.');
- let m='Olá! Quero este produto:\n• '+cur[0]+' - '+cur[1]+(cur[3]?' ('+brl(cur[3])+')':'');
- if(needIso(cur))m+='\n• Isopor: '+iso;
+ const val=Array.isArray(cur[3])?(iso==='laminado'?cur[3][1]:cur[3][0]):cur[3];
+ let m='Olá! Quero este produto:\n• '+cur[0]+' - '+cur[1];
+ if(needIso(cur))m+='\n• Com isopor '+iso;
+ if(val)m+='\n• Valor: '+brl(val);
  if(rec==='entrega'){m+='\n• Entrega pelo 99\n• Endereço: '+v('#eR')+', '+v('#eN')+(v('#eC')?' - '+v('#eC'):'')+' - '+v('#eB')+', Uberlândia\nPode cotar o frete?';}
  else{m+='\n• Vou retirar\nMe manda a localização?';}
  dlg.close();location.href=wa(m);
