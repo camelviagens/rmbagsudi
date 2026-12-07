@@ -118,6 +118,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
 legend{font-weight:700;margin-bottom:6px;font-size:15px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .opt{position:relative}
+.opts.tam{grid-template-columns:repeat(auto-fit,minmax(62px,1fr))}
 .opt input{position:absolute;opacity:0}
 .opt span em{display:block;font-style:normal;font-weight:800;color:var(--red);font-size:14px}
 .opt span{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:6px 10px;border-radius:12px;border:2px solid var(--line);font-weight:600;font-size:15px;cursor:pointer}
@@ -155,6 +156,7 @@ legend{font-weight:700;margin-bottom:6px;font-size:15px}
  <fieldset id="fIso"><legend>Qual isopor?</legend><div class="opts">
   <label class="opt"><input type="radio" name="iso" value="laminado"><span>Isopor laminado<em id="pL"></em></span></label>
   <label class="opt"><input type="radio" name="iso" value="normal"><span>Isopor normal<em id="pN"></em></span></label></div></fieldset>
+ <fieldset id="fTam"><legend>Qual tamanho?</legend><div class="opts tam" id="tamOpts"></div></fieldset>
  <fieldset><legend>Entrega ou retirada?</legend><div class="opts">
   <label class="opt"><input type="radio" name="rec" value="entrega"><span>Entrega</span></label>
   <label class="opt"><input type="radio" name="rec" value="retirada"><span>Retirada</span></label></div></fieldset>
@@ -211,6 +213,7 @@ const P=[
 ['RM-21','Suporte Magnético 6 Ímãs Biz e Scooter','Suportes',50],['RM-22','Rede Elástica para Moto','Acessórios',25],['RM-23','Protetor de Tênis para Moto','Acessórios',10],['RM-24','Fone Bluetooth para Capacete','Acessórios',65],
 ['RM-25','Capinha à Prova d\'Água para Celular','Acessórios',15],['RM-26','Touca Ninja Balaclava','Acessórios',20],['RM-27','Pochete','Acessórios',20]];
 const SEM_ISOPOR=new Set(['RM-28']);
+const TAM={'RM-11':['M','G','GG','EXG','EXGG'],'RM-12':['M','G','GG']};
 const img=p=>p[4]||'img/'+p[0].replace('RM-','rm')+'.jpg';
 const brl=v=>'R$'+v.toLocaleString('pt-BR');
 const BADGE={'RM-28':['new','LANÇAMENTO'],'RM-01':['','PROMOÇÃO'],'RM-02':['top','MAIS VENDIDA']};
@@ -235,23 +238,25 @@ const needIso=p=>[].concat(p[2]).includes('Bags')&&!SEM_ISOPOR.has(p[0]);
 function open(code){
  cur=P.find(p=>p[0]===code);fm.reset();$('#dE').hidden=true;
  $('#dI').src=img(cur);$('#dT').textContent=cur[1];$('#dS').textContent=cur[0]+(cur[3]?' · '+pTxt(cur[3]):'')+(SEM_ISOPOR.has(cur[0])?' · sem isopor':'');
- $('#fIso').hidden=!needIso(cur);const kv=Array.isArray(cur[3]);$('#pN').textContent=kv?brl(cur[3][0]):'';$('#pL').textContent=kv?brl(cur[3][1]):'';$('#bEnt').hidden=$('#bRet').hidden=true;
+ $('#fIso').hidden=!needIso(cur);const tz=TAM[cur[0]];$('#fTam').hidden=!tz;$('#tamOpts').innerHTML=(tz||[]).map(t=>`<label class="opt"><input type="radio" name="tam" value="${t}"><span>${t}</span></label>`).join('');const kv=Array.isArray(cur[3]);$('#pN').textContent=kv?brl(cur[3][0]):'';$('#pL').textContent=kv?brl(cur[3][1]):'';$('#bEnt').hidden=$('#bRet').hidden=true;
  dlg.showModal();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)open(b.dataset.p)});
 $('#dX').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-fm.addEventListener('change',()=>{const r=fm.rec.value;$('#bEnt').hidden=r!=='entrega';$('#bRet').hidden=r!=='retirada'});
+fm.addEventListener('change',()=>{$('#dE').hidden=true;const r=fm.rec.value;$('#bEnt').hidden=r!=='entrega';$('#bRet').hidden=r!=='retirada'});
 fm.addEventListener('submit',e=>{
  e.preventDefault();
  const err=m=>{$('#dE').textContent=m;$('#dE').hidden=false};
  const iso=fm.iso.value,rec=fm.rec.value,v=id=>$(id).value.trim();
  if(needIso(cur)&&!iso)return err('Escolha o isopor: laminado ou normal.');
+ if(TAM[cur[0]]&&!fm.querySelector('input[name=tam]:checked'))return err('Escolha o tamanho.');
  if(!rec)return err('Escolha entrega ou retirada.');
  if(rec==='entrega'&&(!v('#eR')||!v('#eN')||!v('#eB')))return err('Preencha rua, número e bairro para a cotação da entrega.');
  const val=Array.isArray(cur[3])?(iso==='laminado'?cur[3][1]:cur[3][0]):cur[3];
  let m='Olá! Quero este produto:\n• '+cur[0]+' - '+cur[1];
  if(needIso(cur))m+='\n• Com isopor '+iso;
+ if(TAM[cur[0]])m+='\n• Tamanho: '+fm.querySelector('input[name=tam]:checked').value;
  if(val)m+='\n• Valor: '+brl(val);
  if(rec==='entrega'){m+='\n• Entrega pelo 99\n• Endereço: '+v('#eR')+', '+v('#eN')+(v('#eC')?' - '+v('#eC'):'')+' - '+v('#eB')+', Uberlândia\nPode cotar o frete?';}
  else{m+='\n• Vou retirar\nMe manda a localização?';}
