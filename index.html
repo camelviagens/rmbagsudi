@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Lançamento: Bag 99 Food por R$160. Bags, capas, suportes e acessórios para motoboy em Uberlândia. Atendimento em residência no Jardim Patrícia, a qualquer hora. Peça pelo WhatsApp.">
+<meta name="description" content="Lançamento: Bag 99 Food por R$160. Bags, capas, suportes e acessórios para motoboy em Uberlândia. Retirada no Jardim Patrícia, das 9h às 20h, todos os dias. Peça pelo WhatsApp.">
 <meta property="og:title" content="RM Bags Uberlândia · Lançamento Bag 99 Food R$160">
 <meta property="og:description" content="Bags e acessórios para motoboy. Escolha o produto e peça pelo WhatsApp.">
 <meta property="og:image" content="img/99/f1.jpg">
@@ -90,6 +90,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 main{max-width:1100px;margin:0 auto;padding:26px max(4vw,14px) 60px}
 #q{width:100%;min-height:46px;font-size:16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:0 18px;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.tot{margin:4px 0 12px;padding:12px 14px;border-radius:12px;background:light-dark(#f1f8f2,#13261a);border:1.5px solid #2e9e52;font-size:15px;line-height:1.45}.tot b{font-size:18px}.tot small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
 .tamwarn{background:#fff4d6;color:#3a2a00;border:2px solid var(--yel);border-radius:12px;padding:12px 14px;margin:6px 0 12px;font-size:14px;line-height:1.4}.tamwarn b:first-child{display:block;font-size:16px;color:#b00;margin-bottom:4px}.tamnote{margin:0 0 8px;padding:6px 8px;border-radius:8px;background:#fff4d6;color:#3a2a00;border:1px solid var(--yel);font-size:12.5px;line-height:1.3}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .tag{background:var(--blk);color:#fff;border-bottom:3px solid var(--red);padding:7px 12px;display:flex;justify-content:space-between;font-size:13px}
@@ -166,9 +167,9 @@ legend{font-weight:700;margin-bottom:6px;font-size:15px}
   <div class="row" style="margin-top:10px"><div class="f"><label for="eR">Rua</label><input id="eR" autocomplete="address-line1"></div><div class="f"><label for="eN">Número</label><input id="eN" inputmode="numeric"></div></div>
   <div class="row" style="margin-top:8px"><div class="f"><label for="eB">Bairro</label><input id="eB"></div><div class="f"><label for="eC">Compl.</label><input id="eC" placeholder="opcional"></div></div>
  </div>
- <div id="bRet" hidden><p class="note">Atendimento em residência no Jardim Patrícia, Uberlândia. Pode vir a qualquer hora, sem agendar. A gente manda a localização no WhatsApp.</p></div>
+ <div id="bRet" hidden><p class="note">Retirada no bairro Jardim Patrícia, Uberlândia. Atendemos das 9h às 20h, todos os dias. A gente manda a localização no WhatsApp.</p></div>
  <p class="err" id="dE" role="alert" hidden></p>
- <button type="submit" class="cta">Enviar pedido no WhatsApp</button>
+ <div id="tot" class="tot" hidden></div><button type="submit" class="cta">Enviar pedido no WhatsApp</button>
 </form></dialog>
 
 <script>
@@ -228,7 +229,7 @@ function draw(){
  $('#grid').innerHTML=list.length?list.map(p=>{const[c,t,g,v]=p;const b=BADGE[c]?`<span class="pr ${BADGE[c][0]}">${BADGE[c][1]}</span>`:'';
  return `<article class="card"><div class="tag"><b>RM Bags</b><span>${esc(c)}</span></div><div class="ph">${b}<img loading="lazy" src="${img(p)}" alt="${esc(t)}"></div>
  <div class="bd"><h2>${esc(t)}</h2>${v?`<span class="vl">${Array.isArray(v)?'<small>a partir de</small><br>'+brl(v[0]):brl(v)}</span>`:'<span class="vl ask">Consulte o preço</span>'}${TAM[c]?'<p class="tamnote">⚠️ Peça <b>1 tamanho acima</b> do que você veste</p>':''}<button class="btn" data-p="${c}">Quero este</button></div></article>`}).join(''):'<p class="empty">Nenhum produto encontrado.</p>';
- $('#ft').textContent=list.length+' de '+P.length+' produtos · Atendimento em residência no Jardim Patrícia, Uberlândia · Atendemos a qualquer hora, sem agendar · WhatsApp (34) 99109-7792';
+ $('#ft').textContent=list.length+' de '+P.length+' produtos · Retirada no bairro Jardim Patrícia, Uberlândia · Atendemos das 9h às 20h, todos os dias · WhatsApp (34) 99109-7792';
 }
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.chip').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});draw();$('#cat').scrollIntoView({behavior:'smooth'})});
 $('#q').addEventListener('input',e=>{q=e.target.value;draw()});
@@ -243,7 +244,13 @@ function open(code){
  $('#fIso').hidden=!needIso(cur);const tz=TAM[cur[0]];$('#fTam').hidden=!tz;$('#tamOpts').innerHTML=(tz||[]).map(t=>`<label class="opt"><input type="radio" name="tam" value="${t}"><span>${t}</span></label>`).join('');const kv=Array.isArray(cur[3]);$('#pN').textContent=kv?brl(cur[3][0]):'';$('#pL').textContent=kv?brl(cur[3][1]):'';$('#bEnt').hidden=$('#bRet').hidden=true;
  dlg.showModal();
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)open(b.dataset.p)});
+function tot(){const t=$('#tot');if(!cur||cur[3]==null){t.hidden=true;return}
+ const kv=Array.isArray(cur[3]),iso=fm.iso?fm.iso.value:'';
+ if(kv&&needIso(cur)&&!iso){t.hidden=false;t.innerHTML='Valor: <b>'+brl(cur[3][0])+'</b> (normal) ou <b>'+brl(cur[3][1])+'</b> (laminado)<small>Escolha o isopor acima.</small>';return}
+ const val=kv?(iso==='laminado'?cur[3][1]:cur[3][0]):cur[3],rec=fm.rec.value;
+ t.hidden=false;t.innerHTML=rec==='entrega'?'Valor do produto: <b>'+brl(val)+'</b><small>+ taxa de entrega — a gente te passa no WhatsApp conforme o endereço.</small>':rec==='retirada'?'Total: <b>'+brl(val)+'</b><small>Retirada no Jardim Patrícia, sem taxa.</small>':'Valor: <b>'+brl(val)+'</b>'}
+fm.addEventListener('change',tot);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){open(b.dataset.p);tot()}});
 $('#dX').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 fm.addEventListener('change',()=>{$('#dE').hidden=true;const r=fm.rec.value;$('#bEnt').hidden=r!=='entrega';$('#bRet').hidden=r!=='retirada'});
